@@ -21,7 +21,14 @@ set -euo pipefail
 # The APP_PREFIX env var on the Web App tells the audit-sink runtime which
 # top-level folder to write under.
 
-ENV="${ENV:-dev}"
+ENV="${ENV:-prod}"
+# There is no dev environment — the dev resources these scripts targeted
+# (bring-the-diet-api-dev, wireserversauditdev, wireservers-dev-kv) have been deleted
+# from Azure. Defaulting to dev silently provisioned against nothing.
+if [[ "$ENV" != "prod" ]]; then
+  echo "ENV=$ENV is not supported: this project is prod-only." >&2
+  exit 1
+fi
 LOCATION="${LOCATION:-westus3}"
 SUBSCRIPTION="${SUBSCRIPTION:-}"
 RETENTION_DAYS="${RETENTION_DAYS:-2557}"  # 7y default; reduced below for dev

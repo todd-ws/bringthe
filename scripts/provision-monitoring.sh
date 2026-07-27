@@ -11,7 +11,14 @@
 
 set -euo pipefail
 
-ENV="${ENV:-dev}"
+ENV="${ENV:-prod}"
+# There is no dev environment — the dev resources these scripts targeted
+# (bring-the-diet-api-dev, wireserversauditdev, wireservers-dev-kv) have been deleted
+# from Azure. Defaulting to dev silently provisioned against nothing.
+if [[ "$ENV" != "prod" ]]; then
+  echo "ENV=$ENV is not supported: this project is prod-only." >&2
+  exit 1
+fi
 LOCATION="${LOCATION:-westus3}"
 SUBSCRIPTION="${SUBSCRIPTION:-}"
 RETENTION_DAYS="${RETENTION_DAYS:-30}"
