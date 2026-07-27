@@ -29,13 +29,13 @@ SUBSCRIPTION="${SUBSCRIPTION:-}"
 
 if [[ "$ENV" == "prod" ]]; then
   APP="${APP:-bring-the-diet-api}"
-  RG="${RG:-bring-the-diet-web_group}"
+  RG="${RG:-bringthe-dev}"
   VAULT_DEFAULT="wireservers-prod-kv"
-  SUBSCRIPTION="${SUBSCRIPTION:-MCPP Launch Subscription}"
+  SUBSCRIPTION="${SUBSCRIPTION:-Microsoft Partner Network}"
 else
   APP="${APP:-bring-the-diet-api-dev}"
   RG="${RG:-bringthe-rg}"
-  VAULT_DEFAULT="wireservers-dev-kv"
+  VAULT_DEFAULT="wireservers-prod-kv"
 fi
 VAULT="${VAULT:-$VAULT_DEFAULT}"
 

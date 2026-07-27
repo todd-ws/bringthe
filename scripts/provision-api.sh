@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Provision the Express API Azure Web App for bring-the-diet.
 #
-# Shared-resource model:
-#   - dev  lives on the 'Microsoft Partner Network' subscription, sharing the
-#          existing 'bring-the-diet-asp' plan in 'bringthe-rg' (westus3).
-#   - prod lives on the 'MCPP Launch Subscription' sharing 'btd-asp' in
-#          'bring-the-diet-web_group' (westus3).
+# Shared-resource model (prod only — there is no dev environment):
+#   - bring-the-diet-api and bring-the-diet-web live on the
+#     'Microsoft Partner Network' subscription, sharing the 'btd-asp' plan in
+#     resource group 'bringthe-dev' (westus3).
+#
+# The group name is historical: 'bringthe-dev' holds production. The
+# 'bring-the-diet-web_group' this script used to default to is empty.
 #
 # Defaults below reflect that. Override any with env vars if the topology
 # changes (e.g. PLAN=other-asp RG=other-rg).
@@ -30,11 +32,11 @@ GITHUB_REPO="${GITHUB_REPO:-bring-the-diet}"
 
 if [[ "$ENV" == "prod" ]]; then
   APP="${APP:-bring-the-diet-api}"
-  RG="${RG:-bring-the-diet-web_group}"
+  RG="${RG:-bringthe-dev}"
   PLAN="${PLAN:-btd-asp}"
   BRANCH="main"
   CUSTOM_DOMAIN="${CUSTOM_DOMAIN:-api.bring-the-diet.com}"
-  SUBSCRIPTION="${SUBSCRIPTION:-MCPP Launch Subscription}"
+  SUBSCRIPTION="${SUBSCRIPTION:-Microsoft Partner Network}"
 else
   APP="${APP:-bring-the-diet-api-dev}"
   RG="${RG:-bringthe-rg}"
