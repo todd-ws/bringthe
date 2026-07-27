@@ -16,7 +16,14 @@ set -euo pipefail
 # Shared-resource model: one Key Vault per subscription, used by every
 # WireServers Web App in that sub. Naming reflects that — not per-app.
 
-ENV="${ENV:-dev}"
+ENV="${ENV:-prod}"
+# There is no dev environment — the dev resources these scripts targeted
+# (bring-the-diet-api-dev, wireserversauditdev, wireservers-dev-kv) have been deleted
+# from Azure. Defaulting to dev silently provisioned against nothing.
+if [[ "$ENV" != "prod" ]]; then
+  echo "ENV=$ENV is not supported: this project is prod-only." >&2
+  exit 1
+fi
 LOCATION="${LOCATION:-westus3}"
 SUBSCRIPTION="${SUBSCRIPTION:-}"
 
