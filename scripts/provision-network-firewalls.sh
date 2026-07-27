@@ -24,16 +24,16 @@ fi
 if [[ "$ENV" == "prod" ]]; then
   API_APP="${API_APP:-bring-the-diet-api}"
   WEB_APP="${WEB_APP:-bring-the-diet-web}"
-  RG="${RG:-bring-the-diet-web_group}"
+  RG="${RG:-bringthe-dev}"
   VAULT="${VAULT:-wireservers-prod-kv}"
   COSMOS="${COSMOS:-}"        # set externally; account name varies
   STORAGE="${STORAGE:-btdauditprod}"
-  SUB="${SUBSCRIPTION:-MCPP Launch Subscription}"
+  SUB="${SUBSCRIPTION:-Microsoft Partner Network}"
 else
   API_APP="${API_APP:-bring-the-diet-api-dev}"
   WEB_APP="${WEB_APP:-bring-the-diet-web-dev}"
   RG="${RG:-bringthe-rg}"
-  VAULT="${VAULT:-wireservers-dev-kv}"
+  VAULT="${VAULT:-wireservers-prod-kv}"
   COSMOS="${COSMOS:-}"
   STORAGE="${STORAGE:-btdauditdev}"
   SUB="${SUBSCRIPTION:-Microsoft Partner Network}"

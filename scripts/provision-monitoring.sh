@@ -31,20 +31,20 @@ if [[ "$ENV" == "prod" ]]; then
   WS_NAME="${WS_NAME:-wireservers-logs-prod}"
   API_APP="${API_APP:-bring-the-diet-api}"
   WEB_APP="${WEB_APP:-bring-the-diet}"
-  RG="${RG:-bring-the-diet-web_group}"
+  RG="${RG:-bringthe-dev}"
   AUDIT_ACCOUNT="${AUDIT_ACCOUNT:-wireserversauditprod}"
   COSMOS_ACCOUNT="${COSMOS_ACCOUNT:-}"
   KV_NAME="${KV_NAME:-wireservers-prod-kv}"
   RETENTION_DAYS=90
-  SUBSCRIPTION="${SUBSCRIPTION:-MCPP Launch Subscription}"
+  SUBSCRIPTION="${SUBSCRIPTION:-Microsoft Partner Network}"
 else
   WS_NAME="${WS_NAME:-wireservers-logs-dev}"
   API_APP="${API_APP:-bring-the-diet-api-dev}"
   WEB_APP="${WEB_APP:-bring-the-diet-dev}"
   RG="${RG:-bringthe-rg}"
-  AUDIT_ACCOUNT="${AUDIT_ACCOUNT:-wireserversauditdev}"
+  AUDIT_ACCOUNT="${AUDIT_ACCOUNT:-wireserversauditprod}"
   COSMOS_ACCOUNT="${COSMOS_ACCOUNT:-}"
-  KV_NAME="${KV_NAME:-wireservers-dev-kv}"
+  KV_NAME="${KV_NAME:-wireservers-prod-kv}"
 fi
 
 if [[ -n "$SUBSCRIPTION" ]]; then

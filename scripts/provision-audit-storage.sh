@@ -36,15 +36,15 @@ RETENTION_DAYS="${RETENTION_DAYS:-2557}"  # 7y default; reduced below for dev
 if [[ "$ENV" == "prod" ]]; then
   APP="${APP:-bring-the-diet-api}"
   APP_PREFIX="${APP_PREFIX:-bring-the-diet}"
-  RG="${RG:-bring-the-diet-web_group}"
+  RG="${RG:-bringthe-dev}"
   ACCOUNT_DEFAULT="wireserversauditprod"
   CONTAINER="${CONTAINER:-audit-shared}"
-  SUBSCRIPTION="${SUBSCRIPTION:-MCPP Launch Subscription}"
+  SUBSCRIPTION="${SUBSCRIPTION:-Microsoft Partner Network}"
 else
   APP="${APP:-bring-the-diet-api-dev}"
   APP_PREFIX="${APP_PREFIX:-bring-the-diet}"
   RG="${RG:-bringthe-rg}"
-  ACCOUNT_DEFAULT="wireserversauditdev"
+  ACCOUNT_DEFAULT="wireserversauditprod"
   CONTAINER="${CONTAINER:-audit-shared}"
   RETENTION_DAYS=30
 fi
