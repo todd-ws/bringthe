@@ -28,7 +28,7 @@ export type MsalSession = {
   roles: Array<{ name: string; scope?: string | null }>;
 };
 
-type StatePayload = { callbackUrl: string; nonce: string };
+type StatePayload = { callbackUrl: string; nonce: string; silent: boolean };
 
 function getAuthority() {
   return env.entraIssuer.replace(/\/$/, "").replace(/\/v2\.0$/, "");
@@ -114,13 +114,15 @@ function cookieOpts(maxAgeSeconds: number): CookieOptions {
   };
 }
 
-export async function buildLoginUrl(callbackUrl: string) {
+export async function buildLoginUrl(callbackUrl: string, opts: { silent?: boolean } = {}) {
+  const silent = opts.silent ?? true;
   const msal = createMsalClient();
   const cp = new CryptoProvider();
   const { verifier, challenge } = await cp.generatePkceCodes();
   const state = seal<StatePayload>({
     callbackUrl: normalizeCallbackUrl(callbackUrl),
     nonce: crypto.randomBytes(16).toString("base64url"),
+    silent,
   });
 
   const request: AuthorizationUrlRequest = {
@@ -130,12 +132,18 @@ export async function buildLoginUrl(callbackUrl: string) {
     codeChallenge: challenge,
     codeChallengeMethod: "S256",
     state,
-    // No `prompt: "login"` — that would force the CIAM sign-in form even when
-    // the user already has an active tenant-level session from another
-    // BringThe app, breaking SSO across apps. Microsoft's tenant cookie is
-    // exactly the SSO carryover we want.
+    // First attempt is silent (prompt=none): if the user already has an active tenant-level
+    // session from another BringThe app, CIAM returns straight to /callback with a code, no
+    // form shown. If there's no session, CIAM errors with login_required/interaction_required
+    // and /callback retries once with silent=false (no prompt param — never `prompt: "login"`,
+    // which would force the sign-in form even over an existing session and break cross-app SSO).
+    ...(silent ? { prompt: "none" } : {}),
   };
   return { url: await msal.getAuthCodeUrl(request), state, verifier };
+}
+
+export function decodeState(state: string): StatePayload | null {
+  return unseal<StatePayload>(state);
 }
 
 export async function createSessionFromCode(code: string, state: string, verifier: string) {

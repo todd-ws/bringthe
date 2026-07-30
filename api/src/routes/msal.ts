@@ -6,12 +6,15 @@ import {
   clearLoginTempCookies,
   clearMsalCookies,
   createSessionFromCode,
+  decodeState,
   readLoginCookies,
   readMsalSession,
   writeLoginCookies,
   writeMsalSession,
 } from "../lib/msalAuth.js";
 import { asyncHandler } from "../lib/http.js";
+
+const SILENT_RETRY_ERRORS = new Set(["login_required", "interaction_required", "consent_required"]);
 
 const router = Router();
 
@@ -34,7 +37,20 @@ router.get(
     const errorDescription = req.query.error_description as string | undefined;
     const base = env.appUrl.replace(/\/$/, "");
 
-    if (error) return res.redirect(`${base}/?error=${encodeURIComponent(errorDescription ?? error)}`);
+    if (error) {
+      // A silent (prompt=none) attempt failing with one of these is expected whenever the user
+      // has no active CIAM session yet — not a real error. Retry once, interactively, instead of
+      // showing an error page for what's just "this is your first sign-in."
+      const { state: cookieState } = readLoginCookies(req);
+      const statePayload = returnedState && cookieState === returnedState ? decodeState(returnedState) : null;
+      if (statePayload?.silent && SILENT_RETRY_ERRORS.has(error)) {
+        clearLoginTempCookies(res);
+        const { url, state, verifier } = await buildLoginUrl(statePayload.callbackUrl, { silent: false });
+        writeLoginCookies(res, state, verifier);
+        return res.redirect(url);
+      }
+      return res.redirect(`${base}/?error=${encodeURIComponent(errorDescription ?? error)}`);
+    }
     if (!code || !returnedState) return res.redirect(`${base}/?error=missing_code`);
 
     const { state, verifier } = readLoginCookies(req);
