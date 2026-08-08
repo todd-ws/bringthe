@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'My Progress',
+  description: 'Track your nutrition and diet journey over time. Set goals, log meals, and see visual charts of your progress toward a healthier lifestyle.',
+  robots: { index: false, follow: false },
+};
 
 export default function ProgressPage() {
   return (

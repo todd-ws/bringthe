@@ -3,6 +3,7 @@ import { AdminSideNav } from '../../components/AdminSideNav';
 export const metadata = {
   title: 'Admin | Bring the Diet',
   description: 'Admin console for Bring the Diet',
+  robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

@@ -7,7 +7,15 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/profile', '/favorites', '/progress'],
+        disallow: [
+          '/admin',
+          '/profile',
+          '/favorites',
+          '/progress',
+          '/recipes/new',
+          '/recipes/*/edit',
+          '/service-unavailable',
+        ],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

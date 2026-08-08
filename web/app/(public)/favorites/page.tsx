@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Saved Recipes',
+  description: 'Your personal collection of favorite recipes, all in one place.',
+  robots: { index: false, follow: false },
+};
 
 export default function FavoritesPage() {
   return (
